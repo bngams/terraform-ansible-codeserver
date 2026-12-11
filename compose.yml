@@ -218,6 +218,19 @@ services:
     depends_on: [dind-10]
   dind-10: { <<: *dind, container_name: dind-10, volumes: [home-10:/home/student] }
 
+  student-11:
+    <<: *student-box
+    container_name: student-11
+    environment:
+      - PASSWORD=${S11_PASSWORD:?S11_PASSWORD manquant}
+      - PROXY_DOMAIN=lab11-{{port}}.${DOMAIN}   # https://lab11-<port>.DOMAIN (auth code-server)
+      - DOCKER_HOST=tcp://localhost:2375
+      - BYTE_LAYERS_EXTENSION=${BYTE_LAYERS_EXTENSION:-}   # extension byte_layers (cf. .env)
+    network_mode: "service:dind-11"  # partage le réseau du DinD (localhost commun)
+    volumes: [home-11:/home/student]   # persiste le travail du stagiaire
+    depends_on: [dind-11]
+  dind-11: { <<: *dind, container_name: dind-11, volumes: [home-11:/home/student] }
+
 networks:
   lab:
     name: lab
@@ -235,3 +248,4 @@ volumes:
   home-8:
   home-9:
   home-10:
+  home-11:

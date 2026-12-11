@@ -83,6 +83,11 @@ lab10.{$DOMAIN} {
 	import proxy_slash
 	reverse_proxy dind-10:13337
 }
+lab11.{$DOMAIN} {
+	import cf_tls
+	import proxy_slash
+	reverse_proxy dind-11:13337
+}
 
 # Console LocalStack partagée
 labls.{$DOMAIN} {

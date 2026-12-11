@@ -102,8 +102,16 @@ docker compose up -d        # build des postes + démarrage (1er run un peu long
 docker compose ps
 ```
 
-Accès stagiaires : `https://lab1.example.com` … `https://lab10.example.com`
+Accès stagiaires : `https://lab1.example.com` … `https://lab11.example.com`
 (mot de passe = `S<N>_PASSWORD`). Console LocalStack : `https://labls.example.com`.
+
+**Ajouter un poste N** : dans `compose.yml`, copier le bloc `student-<N-1>` / `dind-<N-1>`
+en remplaçant **tous** les numéros, y compris `network_mode: "service:dind-N"` (sinon le
+poste partage le réseau du précédent et redémarre en boucle sur `EADDRINUSE :13337`), et
+ajouter le volume `home-N` ; dans `caddy/Caddyfile`, ajouter le bloc `labN.{$DOMAIN}` vers
+`dind-N:13337` (sinon `labN` répond « Not found ») ; dans `.env`, `SN_PASSWORD`. Puis
+`docker exec <caddy> caddy reload --config /etc/caddy/Caddyfile` et
+`docker compose up -d --no-deps dind-N student-N` : les autres postes ne sont pas coupés.
 
 ---
 
